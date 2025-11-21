@@ -10,7 +10,7 @@ export const Login = async (body) => {
   }
 };
 
-export const GetDashboardData = async (params) => {
+export const GetLalinData = async (params) => {
   try {
     const response = await AxiosInstance.get("/api/lalins", {
       params,

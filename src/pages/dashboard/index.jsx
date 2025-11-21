@@ -1,13 +1,19 @@
+import { useState } from "react";
 import { Grid, Stack } from "@mui/material";
 import PageTitle from "../../components/PageTitle";
 import BarChart from "../../components/BarChart";
 import DoughnutChart from "../../components/DoughnutChart";
 import { useFetch } from "../../hooks/useFetch";
-import { GetDashboardData } from "../../endpoints";
+import { GetLalinData } from "../../endpoints";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import dayjs from "dayjs";
 
 const DashboardPage = () => {
-  const { data } = useFetch(GetDashboardData, [], {});
-  console.log(data);
+  const [date, setDate] = useState("2023-11-1");
+  const { data } = useFetch(GetLalinData, "dashboard-data", [date], { tanggal: date, limit: 999 });
 
   const map = {
     BCA: "eBca",
@@ -107,6 +113,16 @@ const DashboardPage = () => {
   return (
     <Stack gap={2}>
       <PageTitle title={"Dashboard"} />
+
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <DemoContainer components={["DatePicker"]}>
+          <DatePicker
+            value={dayjs(date)}
+            label="Select Date"
+            onChange={(value) => setDate(value.format("YYYY-MM-DD"))}
+          />
+        </DemoContainer>
+      </LocalizationProvider>
 
       <Grid container spacing={4}>
         <Grid size={7}>
